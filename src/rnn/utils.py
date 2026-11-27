@@ -1,12 +1,13 @@
-import string
 import torch
 import unicodedata
-# We can use "_" to represent an out-of-vocabulary character, that is, any character we are not handling in our model
+import string
+
+
 allowed_characters = string.ascii_letters + " .,;'" + "_"
 n_letters = len(allowed_characters)
 
 
-def uni_to_asci(s):
+def uni_to_asci(s, allowed_characters):
     return "".join(c for c in unicodedata.normalize('NFD', s)
                    if unicodedata.category(c) != 'Mn'
                    and c in allowed_characters)
